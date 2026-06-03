@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial — Ave Rara × Cloud Humans</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#8B1A2B; --brand-dark:#530F19; --brand-light:#EDDCDF; --brand-mid:#B9757F;
+  --ch-orange:#FF8C42; --ch-orange-light:#FFF5EE;
+  --green:#10B981; --green-light:#ECFDF5;
+  --amber:#F59E0B; --amber-light:#FFFBEB;
+  --blue:#3B82F6; --blue-light:#EFF6FF;
+  --purple:#8B5CF6; --purple-light:#F3EEFE;
+  --red:#EF4444;
+  --dark:#0d2900; --gray:#6B7280;
+  --gray-light:#FBFCF7; --gray-border:#E5E9DC;
+  --white:#FFFFFF; --text:#0e1a0a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--gray-light); color:var(--text); min-height:100vh; }
+.site-header { background:var(--white); border-bottom:1px solid var(--gray-border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; position:sticky; top:0; z-index:100; }
+.logos { display:flex; align-items:center; gap:1.25rem; }
+.logo-client { display:flex; align-items:center; gap:0.5rem; }
+.logo-client .name { font-size:1.5rem; font-weight:700; color:var(--brand); letter-spacing:-0.04em; font-family:'DM Sans',sans-serif; text-transform:lowercase; }
+.logo-client img { height:36px; width:auto; max-width:160px; object-fit:contain; }
+.logo-sep { width:1px; height:24px; background:var(--gray-border); }
+.logo-ch img { height:32px; width:auto; display:block; }
+.header-badge { background:var(--brand-light); color:var(--brand-dark); font-size:0.75rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:20px; letter-spacing:0.02em; }
+.nav-tabs { background:var(--white); border-bottom:1px solid var(--gray-border); display:flex; padding:0 2rem; overflow-x:auto; position:sticky; top:60px; z-index:90; }
+.nav-tab { padding:0.875rem 1.25rem; font-size:0.85rem; font-weight:500; color:var(--gray); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; background:none; border:none; font-family:'DM Sans',sans-serif; }
+.nav-tab:hover { color:var(--brand); }
+.nav-tab.active { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
+.main { max-width:1100px; margin:0 auto; padding:2.5rem 2rem; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+.section-header { margin-bottom:2rem; }
+.section-title { font-size:1.5rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+.section-subtitle { font-size:0.875rem; color:var(--gray); margin-top:0.35rem; }
+.section-rule { width:32px; height:3px; background:var(--brand); border-radius:2px; margin-top:0.6rem; }
+
+.hero-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr; gap:1rem; margin-bottom:1rem; }
+.hero-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.4rem; position:relative; overflow:hidden; }
+.hero-card.featured { background:linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); border-color:transparent; }
+.hero-card .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.5rem; }
+.hero-card.featured .label { color:rgba(255,255,255,0.85); }
+.hero-card .value { font-size:1.9rem; font-weight:700; color:var(--text); letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+.hero-card.featured .value { color:white; font-size:2.2rem; }
+.hero-card .sub { font-size:0.75rem; color:var(--gray); margin-top:0.4rem; }
+.hero-card.featured .sub { color:rgba(255,255,255,0.85); }
+.accent-bar { position:absolute; bottom:0; left:0; height:3px; width:100%; background:var(--brand); border-radius:0 0 14px 14px; }
+.hero-card.featured .accent-bar { background:rgba(255,255,255,0.3); }
+
+.sc-sel-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.sc-sel-btn { padding:0.35rem 0.9rem; border-radius:20px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; }
+.sc-sel-btn:hover { border-color:var(--brand); color:var(--brand); }
+.sc-sel-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.sc-sel-btn.custom { border-color:var(--brand); color:var(--brand-dark); }
+.sc-sel-btn.custom.active { background:var(--brand-dark); border-color:var(--brand-dark); }
+
+.tag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+.tag-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; border-top:3px solid var(--brand); }
+.tag-card.orange { border-top-color:var(--ch-orange); }
+.tag-card.blue { border-top-color:var(--blue); }
+.tag-card.purple { border-top-color:var(--purple); }
+.tag-name { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:0.25rem; }
+.tag-badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:6px; margin-bottom:0.75rem; background:var(--brand-light); color:var(--brand-dark); }
+.tag-card.orange .tag-badge { background:var(--ch-orange-light); color:var(--ch-orange); }
+.tag-card.blue .tag-badge { background:var(--blue-light); color:var(--blue); }
+.tag-card.purple .tag-badge { background:var(--purple-light); color:var(--purple); }
+.tag-desc { font-size:0.8rem; color:var(--gray); line-height:1.5; }
+.tag-pills { display:flex; gap:0.4rem; margin-top:0.75rem; flex-wrap:wrap; }
+.pill { font-size:0.68rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; }
+.pill-brand { background:var(--brand-light); color:var(--brand-dark); }
+.pill-orange { background:var(--ch-orange-light); color:var(--ch-orange); }
+.pill-blue { background:var(--blue-light); color:var(--blue); }
+.pill-purple { background:var(--purple-light); color:var(--purple); }
+.info-box { background:var(--green-light); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-top:1.5rem; font-size:0.875rem; color:var(--text); line-height:1.55; }
+.info-box strong { color:var(--green); }
+.brand-info-box { background:var(--brand-light); border-left:3px solid var(--brand); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-bottom:2rem; font-size:0.85rem; color:var(--brand-dark); display:flex; align-items:center; gap:1rem; }
+
+.comp-section { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.75rem; }
+.comp-title { font-size:1rem; font-weight:700; margin-bottom:0.25rem; }
+.comp-sub { font-size:0.8rem; color:var(--gray); margin-bottom:1.5rem; }
+.bar-row { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px dashed var(--gray-border); }
+.bar-row:last-of-type { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+.bar-label { width:280px; flex-shrink:0; padding-top:0.15rem; }
+.bar-label .name { font-size:0.85rem; font-weight:600; color:var(--text); display:block; margin-bottom:0.2rem; line-height:1.3; }
+.bar-label .desc { font-size:0.72rem; color:var(--gray); line-height:1.45; display:block; }
+.bar-row .bar-track-wrap { flex:1; display:flex; align-items:center; gap:0.75rem; padding-top:0.25rem; flex-wrap:wrap; }
+.bar-track { flex:1; height:28px; background:var(--gray-light); border-radius:6px; overflow:hidden; min-width:120px; }
+.bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:0.75rem; transition:width .25s ease; }
+.bar-fill span { font-size:0.72rem; font-weight:600; color:white; white-space:nowrap; }
+.bar-pct { font-size:0.85rem; font-weight:700; color:var(--text); width:46px; text-align:right; }
+.bar-tag { font-size:0.7rem; font-weight:600; padding:0.15rem 0.5rem; border-radius:4px; width:96px; text-align:center; flex-shrink:0; }
+.bar-tag.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.bar-tag.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.bar-tag.visualizacao { background:var(--blue-light); color:var(--blue); }
+.bar-tag.n3 { background:var(--purple-light); color:var(--purple); }
+.bar-customize { display:flex; align-items:center; gap:0.5rem; }
+.bar-customize select { padding:0.25rem 0.4rem; font-size:0.7rem; border:1px solid var(--gray-border); border-radius:6px; background:white; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.bar-customize input[type=range] { width:80px; accent-color:var(--brand); }
+.bar-customize .ret-pct { font-family:'DM Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--brand-dark); width:36px; text-align:right; }
+.switch-mini { position:relative; display:inline-block; width:32px; height:18px; }
+.switch-mini input { opacity:0; width:0; height:0; }
+.switch-mini span { position:absolute; cursor:pointer; inset:0; background:#cbd0bf; border-radius:18px; transition:.2s; }
+.switch-mini span::before { content:""; position:absolute; height:14px; width:14px; left:2px; top:2px; background:white; border-radius:50%; transition:.2s; }
+.switch-mini input:checked + span { background:var(--brand); }
+.switch-mini input:checked + span::before { transform:translateX(14px); }
+.bar-row.excluded { opacity:0.4; }
+.bar-row.excluded .bar-fill { background:#cbd0bf !important; }
+
+#comp-live-banner { display:none; background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 100%); color:white; padding:1.25rem 1.75rem; border-radius:14px; margin-bottom:1rem; box-shadow:0 6px 20px rgba(0,0,0,0.15); position:sticky; top:108px; z-index:50; }
+#comp-live-banner .live-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+#comp-live-banner .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; margin-bottom:0.2rem; }
+#comp-live-banner .num-row { display:flex; align-items:baseline; gap:0.6rem; }
+#comp-live-banner .live-num { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+#comp-live-banner .delta { font-size:0.85rem; opacity:0.85; }
+#comp-live-banner .help { font-size:0.78rem; opacity:0.9; line-height:1.5; max-width:340px; }
+
+.mode-toggle { display:inline-flex; background:var(--white); border:1px solid var(--gray-border); border-radius:10px; padding:3px; margin-bottom:1.25rem; }
+.mode-toggle button { padding:0.45rem 1rem; font-size:0.8rem; font-weight:600; border:none; background:transparent; color:var(--gray); border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.mode-toggle button.active { background:var(--brand); color:white; }
+
+.impact-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.impact-card.highlight { border-color:var(--brand); }
+.impact-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.75rem; }
+.impact-compare { display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; }
+.impact-before, .impact-after { text-align:center; flex:1; }
+.impact-arrow { font-size:1.2rem; color:var(--brand); }
+.impact-val { font-size:1.6rem; font-weight:800; font-family:'DM Mono',monospace; letter-spacing:-0.03em; line-height:1; }
+.impact-val.before { color:var(--gray); }
+.impact-val.after { color:var(--green); }
+.impact-sub { font-size:0.72rem; color:var(--gray); margin-top:0.3rem; }
+.impact-delta { font-size:0.78rem; font-weight:700; background:var(--green-light); color:var(--green); padding:0.25rem 0.65rem; border-radius:20px; display:inline-block; }
+.metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+.scale-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+.scale-card { background:var(--gray-light); border-radius:12px; padding:1.25rem; text-align:center; }
+.scale-card.featured { background:var(--brand-light); border:1.5px solid var(--brand-mid); }
+.scale-val { font-family:'DM Mono',monospace; font-size:1.8rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; }
+.scale-label { font-size:0.78rem; color:var(--gray); margin-top:0.3rem; line-height:1.4; }
+.time-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.time-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; }
+.time-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+.time-title { font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:0.3rem; }
+.time-desc { font-size:0.78rem; color:var(--gray); line-height:1.45; }
+.op-control { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.op-control label { font-size:0.78rem; font-weight:500; color:var(--gray); width:140px; }
+.ctrl-btn { width:32px; height:32px; border-radius:50%; border:2px solid var(--brand); background:white; color:var(--brand); font-size:1.1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; }
+.ctrl-btn:hover { background:var(--brand); color:white; }
+.ctrl-val-op { font-size:1.2rem; font-weight:700; color:var(--brand); min-width:4rem; text-align:center; font-family:'DM Mono',monospace; }
+
+.methods-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.method-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; overflow:hidden; }
+.method-head { background:var(--brand); color:white; padding:0.875rem 1rem; font-weight:700; font-size:0.9rem; }
+.method-body { padding:1rem; }
+.method-desc { font-size:0.8rem; color:var(--gray); margin-bottom:0.875rem; line-height:1.5; font-weight:500; text-align:center; }
+.vant { font-size:0.78rem; color:var(--green); font-weight:600; margin-bottom:0.2rem; }
+.method-text { font-size:0.76rem; color:var(--gray); line-height:1.45; }
+
+.audit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.ticket-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; overflow:hidden; }
+.ticket-head { padding:0.875rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--gray-border); background:var(--gray-light); }
+.ticket-tag-label { font-size:0.72rem; font-weight:700; font-family:'DM Mono',monospace; color:var(--gray); letter-spacing:0.02em; }
+.ticket-badge { font-size:0.68rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:20px; white-space:nowrap; }
+.ticket-badge.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.ticket-badge.visualizacao { background:var(--blue-light); color:var(--blue); }
+.ticket-badge.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.ticket-badge.n3 { background:var(--purple-light); color:var(--purple); }
+.ticket-body { padding:1.25rem; }
+.ticket-chat { margin-bottom:1rem; }
+.msg-bubble { font-size:0.8rem; line-height:1.55; padding:0.6rem 0.85rem; border-radius:12px 12px 12px 4px; background:#f0f2f5; color:var(--text); display:inline-block; max-width:100%; }
+.msg-bubble.agent { background:var(--brand-light); color:var(--brand-dark); border-radius:12px 12px 4px 12px; margin-top:0.4rem; }
+.msg-who { font-size:0.65rem; color:var(--gray); margin-top:0.25rem; }
+.ticket-why { background:var(--gray-light); border-radius:8px; padding:0.75rem 1rem; font-size:0.78rem; color:var(--gray); line-height:1.55; border-left:3px solid var(--brand); }
+.ticket-why strong { color:var(--brand-dark); }
+.audit-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.25rem; }
+.audit-filter-bar .filter-label { font-size:0.78rem; font-weight:600; color:var(--gray); margin-right:0.25rem; }
+.filter-btn { padding:0.3rem 0.85rem; border-radius:20px; font-size:0.78rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.filter-btn:hover { border-color:var(--brand); color:var(--brand); }
+.filter-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.edicao.active { background:var(--ch-orange); border-color:var(--ch-orange); color:white; }
+.filter-btn.viz.active { background:var(--blue); border-color:var(--blue); color:white; }
+.filter-btn.cont.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.n3.active { background:var(--purple); border-color:var(--purple); color:white; }
+.audit-count { font-size:0.78rem; color:var(--gray); margin-left:auto; }
+.ticket-card.hidden { display:none; }
+
+.roi-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:1.25rem; }
+.roi-input { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.roi-input h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:1rem; }
+.roi-field { margin-bottom:1rem; }
+.roi-field label { display:block; font-size:0.78rem; font-weight:500; color:var(--text); margin-bottom:0.35rem; }
+.roi-field input { width:100%; padding:0.55rem 0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; border:1px solid var(--gray-border); border-radius:8px; background:white; color:var(--text); }
+.roi-output { background:linear-gradient(135deg,var(--dark) 0%,#1f3d10 100%); color:white; border-radius:14px; padding:1.75rem; }
+.roi-output h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); margin-bottom:0.5rem; }
+.roi-period { display:inline-flex; background:rgba(255,255,255,0.08); border-radius:8px; padding:3px; margin-bottom:1.25rem; }
+.roi-period button { padding:0.35rem 0.85rem; font-size:0.75rem; font-weight:600; border:none; background:transparent; color:rgba(255,255,255,0.7); border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.roi-period button.active { background:var(--brand); color:white; }
+.roi-result { background:rgba(255,255,255,0.08); border-radius:10px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; }
+.roi-result.feat { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); }
+.roi-result .lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); display:block; margin-bottom:0.2rem; }
+.roi-result .desc { font-size:0.7rem; color:rgba(255,255,255,0.7); }
+.roi-result .val { font-family:'DM Mono',monospace; font-size:1.4rem; font-weight:700; color:white; }
+.roi-result.feat .val { color:var(--brand); font-size:1.6rem; }
+
+@media(max-width:768px) {
+  .hero-grid { grid-template-columns:1fr 1fr; }
+  .tag-grid { grid-template-columns:1fr; }
+  .methods-grid { grid-template-columns:1fr 1fr; }
+  .bar-label { width:130px; font-size:0.72rem; }
+  .audit-grid { grid-template-columns:1fr; }
+  .metrics-grid { grid-template-columns:1fr; }
+  .roi-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body><header class="site-header">
+<div class="logos">
+<div class="logo-client"><img src="data:image/png;base64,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" alt="Ave Rara"></div>
+<div class="logo-sep"></div>
+<div class="logo-ch"><img src="data:image/png;base64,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" alt="Cloud Humans"></div>
+</div>
+<div class="header-badge">Diagnóstico Comercial · 1,637 conversas analisadas</div>
+</header><nav class="nav-tabs">
+<button class="nav-tab active" onclick="showTab('visao-geral',this)">Visão geral</button>
+<button class="nav-tab" onclick="showTab('composicao',this)">Composição da base</button>
+<button class="nav-tab" onclick="showTab('impacto',this)">Impacto operacional</button>
+<button class="nav-tab" onclick="showTab('operacao',this)">Alinhamento operacional</button>
+<button class="nav-tab" onclick="showTab('auditoria',this)">Exemplos de Classificação</button>
+</nav><main class="main">
+<div id="visao-geral" class="tab-content active">
+<div class="section-header">
+<div class="section-title">Diagnóstico Comercial — Ave Rara</div>
+<div class="section-subtitle">1,637 conversas analisadas · 18 macro-temas consolidados · Fev–Mar 2026</div>
+<div class="section-rule"></div>
+</div>
+
+<div class="sc-sel-row">
+<span style="font-size:0.8rem;font-weight:600;color:var(--gray)">Cenário:</span>
+<button class="sc-sel-btn" id="sel-Conservador" onclick="setHeroScenario('Conservador')">Conservador</button>
+<button class="sc-sel-btn active" id="sel-Realista" onclick="setHeroScenario('Realista')">Realista</button>
+<button class="sc-sel-btn" id="sel-Otimista" onclick="setHeroScenario('Otimista')">Otimista</button>
+<span style="width:1px;height:20px;background:var(--gray-border);margin:0 0.25rem"></span>
+<button class="sc-sel-btn custom" id="sel-Customizado" onclick="setHeroScenario('Customizado')">Customizado</button>
+<span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">↳ ajuste por tema na aba Composição</span>
+</div>
+
+<div class="hero-grid">
+<div class="hero-card featured">
+<div class="label">Teto de automação</div>
+<div class="value" id="hero-teto">76%</div>
+<div class="sub" id="hero-teto-sub">Cenário Realista</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Tickets analisados</div>
+<div class="value">1,637</div>
+<div class="sub">18 temas · Fev–Mar 2026</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Conteúdo</div>
+<div class="value" style="color:#8B1A2B" id="card-cont-pct">11%</div>
+<div class="sub"><span id="card-cont-n">187</span> tickets · <span style="font-weight:700;color:#8B1A2B">teto 100%</span></div>
+<div class="accent-bar" style="background:#8B1A2B"></div>
+</div>
+<div class="hero-card">
+<div class="label">Edição</div>
+<div class="value" style="color:#FF8C42" id="card-ed-pct">22%</div>
+<div class="sub"><span id="card-ed-n">365</span> tickets · <span style="font-weight:700;color:#FF8C42" id="card-ed-teto">teto 55%</span></div>
+<div class="accent-bar" style="background:#FF8C42"></div>
+</div>
+<div class="hero-card">
+<div class="label">Visualização</div>
+<div class="value" style="color:#3B82F6" id="card-viz-pct">66%</div>
+<div class="sub"><span id="card-viz-n">1,085</span> tickets · <span style="font-weight:700;color:#3B82F6" id="card-viz-teto">teto 75%</span></div>
+<div class="accent-bar" style="background:#3B82F6"></div>
+</div>
+<div class="hero-card" style="border:2px solid #8B5CF6;background:#F3EEFE">
+<div class="label" style="color:#8B5CF6">⚠ Humano obrigatório</div>
+<div class="value" style="color:#8B5CF6" id="card-n3-pct">0.0%</div>
+<div class="sub" style="color:#8B5CF6;font-weight:600"><span id="card-n3-n">0</span> tickets · escalonamento</div>
+<div class="accent-bar" style="background:#8B5CF6"></div>
+</div>
+</div>
+
+<div class="brand-info-box">
+<span style="font-size:1.2rem">📋</span>
+<div>
+<strong>Sobre a análise:</strong> Ave Rara é uma marca de moda feminina premium do Brasil, especializada em vestidos e looks para ocasiões especiais. Opera 100% online via WhatsApp, Instagram e webchat com equipes de SAC e Consultoria de Estilo.. Coleta sanitizada (PII removida), filtro de ruído pré-classificação, clustering em macro-temas via embeddings + classificação na taxonomia de 5 classes da Cloud Humans.
+</div>
+</div>
+
+<div class="section-header">
+<div class="section-title" style="font-size:1.15rem">Como classificamos os tickets</div>
+<div class="section-rule"></div>
+</div>
+<div class="tag-grid">
+<div class="tag-card"><div class="tag-name">Conteúdo</div><div class="tag-badge">100% nos 3 cenários</div><div class="tag-desc">FAQ pura — base de conhecimento resolve. "Como funciona", "qual o prazo", "o que é".</div><div class="tag-pills"><span class="pill pill-brand">Cons. 100%</span><span class="pill pill-brand">Real. 100%</span><span class="pill pill-brand">Otim. 100%</span></div></div>
+<div class="tag-card orange"><div class="tag-name">Edição</div><div class="tag-badge" style="background:var(--ch-orange-light);color:var(--ch-orange)">50% → 65% → 85%</div><div class="tag-desc">Exige escrita via API — cancelar, alterar cadastro, resetar senha. Teto cresce com integrações.</div><div class="tag-pills"><span class="pill pill-orange">Cons. 50%</span><span class="pill pill-orange">Real. 65%</span><span class="pill pill-orange">Otim. 85%</span></div></div>
+<div class="tag-card blue"><div class="tag-name">Visualização</div><div class="tag-badge" style="background:var(--blue-light);color:var(--blue)">60% → 75% → 85%</div><div class="tag-desc">Consulta read-only — status, rastreio, "onde está meu pedido". Integração de leitura resolve.</div><div class="tag-pills"><span class="pill pill-blue">Cons. 60%</span><span class="pill pill-blue">Real. 75%</span><span class="pill pill-blue">Otim. 85%</span></div></div>
+<div class="tag-card purple"><div class="tag-name">Escalonado N3</div><div class="tag-badge" style="background:var(--purple-light);color:var(--purple)">0% nos 3 cenários</div><div class="tag-desc">Humano sempre — negociação B2B, jurídico, contexto ambíguo. Handoff direto para o time.</div><div class="tag-pills"><span class="pill pill-purple">Cons. 0%</span><span class="pill pill-purple">Real. 0%</span><span class="pill pill-purple">Otim. 0%</span></div></div>
+</div>
+
+<div class="info-box">
+<strong>✓ Contexto Ave Rara:</strong> 11% Conteúdo · 22% Edição · 66% Visualização · 0.0% N3. <em>Rastreamento e Entrega</em> concentra 23.2% do volume; top-3 somam 55.5%. Teto de automação: <strong>60% conservador</strong> a <strong>85% otimista</strong>.
+</div>
+</div><div id="composicao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Composição da base de suporte</div>
+<div class="section-subtitle">18 macro-temas consolidados · 1,637 tickets · ordenado por volume</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setCompMode('view',this)">Visualização padrão</button>
+<button onclick="setCompMode('custom',this)">Modo Customizado</button>
+</div>
+<div id="comp-live-banner">
+<div class="live-row">
+<div>
+<div class="label">⚡ Teto Customizado (ao vivo)</div>
+<div class="num-row">
+<span class="live-num" id="live-teto">76%</span>
+<span class="delta" id="live-delta">vs. Realista padrão</span>
+</div>
+</div>
+<div class="help">Mexa os controles abaixo e veja o teto recalcular em tempo real. O mesmo número aparece na aba <strong>Visão Geral</strong>.</div>
+</div>
+</div>
+<div class="comp-section">
+<div class="comp-title">Principais temas — Ave Rara</div>
+<div class="comp-sub">No modo Customizado: ajuste automatizar / classe / retenção por tema e o teto recalcula em tempo real.</div>
+<div class="bar-row" data-id="tag0" data-class="Visualização" data-total="380">
+<div class="bar-label">
+<span class="name">Rastreamento e Entrega</span>
+<span class="desc">Consultas sobre link de rastreamento, status de envio, prazo de entrega e atrasos via Correios.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:100.0%;background:#3B82F6"><span>380 tickets</span></div></div>
+<div class="bar-pct">23.2%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag0-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag1" data-class="Visualização" data-total="342">
+<div class="bar-label">
+<span class="name">Consulta disponibilidade produtos</span>
+<span class="desc">Perguntas sobre verificação de estoque, disponibilidade de produtos, cores, tamanhos e localização de lojas físicas.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:90.0%;background:#3B82F6"><span>342 tickets</span></div></div>
+<div class="bar-pct">20.9%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag1-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag2" data-class="Visualização" data-total="187">
+<div class="bar-label">
+<span class="name">Status e Andamento do Pedido</span>
+<span class="desc">Perguntas sobre o andamento geral de pedidos, confirmação de compra e status de processamento.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:49.2%;background:#3B82F6"><span>187 tickets</span></div></div>
+<div class="bar-pct">11.4%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag2-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag3" data-class="Edição" data-total="155">
+<div class="bar-label">
+<span class="name">Devolução de Produto</span>
+<span class="desc">Solicitações para iniciar, acompanhar ou consultar informações sobre devoluções de produtos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:40.8%;background:#FF8C42"><span>155 tickets</span></div></div>
+<div class="bar-pct">9.5%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="65" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag3-pct">65%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag4" data-class="Edição" data-total="142">
+<div class="bar-label">
+<span class="name">Troca de Produto</span>
+<span class="desc">Pedidos de troca por tamanho inadequado, defeito ou outro motivo, incluindo processo e requisitos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:37.4%;background:#FF8C42"><span>142 tickets</span></div></div>
+<div class="bar-pct">8.7%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="65" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag4-pct">65%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag5" data-class="Visualização" data-total="136">
+<div class="bar-label">
+<span class="name">Consulta de vestidos</span>
+<span class="desc">Perguntas sobre disponibilidade, características, preços e especificações de vestidos no estoque da loja.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:35.8%;background:#3B82F6"><span>136 tickets</span></div></div>
+<div class="bar-pct">8.3%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag5-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag6" data-class="Conteúdo" data-total="61">
+<div class="bar-label">
+<span class="name">Cupons e Descontos</span>
+<span class="desc">Perguntas sobre obtenção, funcionamento, regras de uso e problemas com cupons de desconto e promoções.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:16.1%;background:#8B1A2B"><span>61 tickets</span></div></div>
+<div class="bar-pct">3.7%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag6-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag7" data-class="Edição" data-total="53">
+<div class="bar-label">
+<span class="name">Reembolso e Estorno</span>
+<span class="desc">Consultas sobre prazo e status de reembolso ou estorno após cancelamento ou devolução.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:13.9%;background:#FF8C42"><span>53 tickets</span></div></div>
+<div class="bar-pct">3.2%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="65" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag7-pct">65%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag8" data-class="Conteúdo" data-total="49">
+<div class="bar-label">
+<span class="name">Outros (long tail)</span>
+<span class="desc">TAGs com volume baixo individual: Informações sobre tecidos, Separação de pedidos, Informações sobre bazares, Detalhes do produto, Produto azul disponibilidade, Status e Motivos, Continuidade do Atendimento, Erros e Anúncios Sistema.... Mistura FAQ-resolvíveis com casos pontuais.</span>
+<div style="margin-top:0.4rem;line-height:1.6"><code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Informações sobre tecidos 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Separação de pedidos 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Informações sobre bazares 6</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Detalhes do produto 4</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Produto azul disponibilidade 4</code></div>
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:12.9%;background:#8B1A2B"><span>49 tickets</span></div></div>
+<div class="bar-pct">3.3%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag8-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag9" data-class="Conteúdo" data-total="22">
+<div class="bar-label">
+<span class="name">Integração Instagram Site</span>
+<span class="desc">Perguntas sobre como integrar e disponibilizar conteúdos do Instagram no site e valores dos serviços relacionados.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:5.8%;background:#8B1A2B"><span>22 tickets</span></div></div>
+<div class="bar-pct">1.3%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag9-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag10" data-class="Visualização" data-total="18">
+<div class="bar-label">
+<span class="name">Nota Fiscal</span>
+<span class="desc">Solicitações de emissão, segunda via ou envio de nota fiscal do pedido.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.7%;background:#3B82F6"><span>18 tickets</span></div></div>
+<div class="bar-pct">1.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag10-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag11" data-class="Conteúdo" data-total="16">
+<div class="bar-label">
+<span class="name">Vendas atacado varejo</span>
+<span class="desc">Perguntas sobre como funcionam as vendas no atacado e varejo, incluindo condições, requisitos e procedimentos para compra.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.2%;background:#8B1A2B"><span>16 tickets</span></div></div>
+<div class="bar-pct">1.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag11-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag12" data-class="Edição" data-total="15">
+<div class="bar-label">
+<span class="name">Cancelamento de Pedido</span>
+<span class="desc">Pedidos de cancelamento de compra e dúvidas sobre o processo de cancelamento.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.9%;background:#FF8C42"><span>15 tickets</span></div></div>
+<div class="bar-pct">0.9%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="65" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag12-pct">65%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag13" data-class="Conteúdo" data-total="15">
+<div class="bar-label">
+<span class="name">Parcerias e Oportunidades</span>
+<span class="desc">Perguntas sobre programas de parceria, colaborações com influenciadores, oportunidades de trabalho e prestação de serviços para a marca.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.9%;background:#8B1A2B"><span>15 tickets</span></div></div>
+<div class="bar-pct">0.9%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag13-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag14" data-class="Conteúdo" data-total="14">
+<div class="bar-label">
+<span class="name">Produtos Personalizados</span>
+<span class="desc">Perguntas sobre serviços de personalização, produtos sob medida, ajustes e encomendas especiais.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.7%;background:#8B1A2B"><span>14 tickets</span></div></div>
+<div class="bar-pct">0.9%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag14-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag15" data-class="Visualização" data-total="14">
+<div class="bar-label">
+<span class="name">Preços e valores</span>
+<span class="desc">Perguntas sobre consulta de preços de produtos/serviços e divergências de valores entre diferentes canais ou momentos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.7%;background:#3B82F6"><span>14 tickets</span></div></div>
+<div class="bar-pct">0.9%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag15-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag16" data-class="Conteúdo" data-total="10">
+<div class="bar-label">
+<span class="name">Solicitação de informações</span>
+<span class="desc">Perguntas gerais dos clientes buscando informações sobre produtos, serviços ou processos da empresa.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:2.6%;background:#8B1A2B"><span>10 tickets</span></div></div>
+<div class="bar-pct">0.6%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag16-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag17" data-class="Visualização" data-total="8">
+<div class="bar-label">
+<span class="name">Busca de produtos</span>
+<span class="desc">Solicitações para encontrar, identificar ou obter informações sobre produtos específicos no catálogo da empresa.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:2.1%;background:#3B82F6"><span>8 tickets</span></div></div>
+<div class="bar-pct">0.5%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag17-pct">75%</span>
+</div>
+</div>
+</div>
+</div>
+</div><div id="impacto" class="tab-content">
+<div class="section-header">
+<div class="section-title">Impacto operacional</div>
+<div class="section-subtitle">Calculadora dinâmica baseada no cenário selecionado</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setImpactMode('qual',this)">Impacto qualitativo</button>
+<button onclick="setImpactMode('roi',this)">Modo ROI</button>
+</div>
+<div id="impact-qual">
+<div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.25rem;">
+  <span style="font-size:0.78rem;font-weight:600;color:var(--gray)">Unidade de tempo:</span>
+  <button class="sc-sel-btn active" id="unit-h" onclick="setTimeUnit('h',this)">Horas</button>
+  <button class="sc-sel-btn" id="unit-min" onclick="setTimeUnit('min',this)">Minutos</button>
+  <button class="sc-sel-btn" id="unit-s" onclick="setTimeUnit('s',this)">Segundos</button>
+</div>
+<div class="op-control">
+<label>Tickets/mês</label>
+<button class="ctrl-btn" onclick="changeOp('vol',-500)">−</button>
+<span class="ctrl-val-op" id="op-vol">8,300</span>
+<button class="ctrl-btn" onclick="changeOp('vol',500)">+</button>
+</div>
+<div class="op-control">
+<label>1ª resposta (h)</label>
+<button class="ctrl-btn" onclick="changeOp('ttr',-1)">−</button>
+<span class="ctrl-val-op" id="op-ttr">4</span>
+<button class="ctrl-btn" onclick="changeOp('ttr',1)">+</button>
+</div>
+<div class="op-control">
+<label>Resolução (h)</label>
+<button class="ctrl-btn" onclick="changeOp('trt',-1)">−</button>
+<span class="ctrl-val-op" id="op-trt">24</span>
+<button class="ctrl-btn" onclick="changeOp('trt',1)">+</button>
+</div>
+<div class="op-control">
+<label>CSAT atual (%)</label>
+<button class="ctrl-btn" onclick="changeOp('csat',-2)">−</button>
+<span class="ctrl-val-op" id="op-csat">75</span>
+<button class="ctrl-btn" onclick="changeOp('csat',2)">+</button>
+</div>
+<div class="metrics-grid" id="metricsGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">📈 Capacidade de escalar</div>
+<div class="scale-grid" id="scaleGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">⏱️ Tempo do time liberado</div>
+<div class="time-grid" id="timeGrid"></div>
+</div>
+<div id="impact-roi" style="display:none">
+<div class="roi-grid">
+<div class="roi-input">
+<h4>Inputs</h4>
+<div class="roi-field"><label>Volume mensal de tickets</label><input type="number" id="roi-vol" value="8300"></div>
+<div class="roi-field"><label>Custo por ticket resolvido (R$)</label><input type="text" id="roi-price"><div style="font-size:0.7rem;color:var(--gray);margin-top:0.3rem">Auto-calculado pela tabela de preços ClaudIA conforme volume. Você pode editar.</div></div>
+<div class="roi-field"><label>Custo de setup (R$)</label><input type="number" id="roi-setup" value="40000"></div>
+<div class="roi-field"><label>Teto aplicado</label><input type="text" id="roi-teto" readonly style="background:var(--gray-light)"></div>
+</div>
+<div class="roi-output">
+<h4>Resultados</h4>
+<div class="roi-period"><button class="active" onclick="setRoiPeriod('mes',this)">Por mês</button><button onclick="setRoiPeriod('ano',this)">Por ano</button></div>
+<div class="roi-result feat"><div><span class="lbl">Tickets resolvidos pela ClaudIA</span><span class="desc">com base no teto aplicado</span></div><span class="val" id="roi-resolvidos">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo variável da ClaudIA</span><span class="desc">tickets × preço/ticket</span></div><span class="val" id="roi-custo">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo por ticket resolvido</span><span class="desc">incluindo amortização de setup (12m)</span></div><span class="val" id="roi-cpt">—</span></div>
+<div class="roi-result"><div><span class="lbl">Tickets residuais (humanos)</span><span class="desc">complexidade alta / N3</span></div><span class="val" id="roi-residual">—</span></div>
+</div>
+</div>
+</div>
+</div><div id="operacao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Alinhamento operacional</div>
+<div class="section-subtitle">Como construir a base de conhecimento da ClaudIA pra Ave Rara</div>
+<div class="section-rule"></div>
+</div>
+<div class="methods-grid">
+<div class="method-card"><div class="method-head">📋 Diagnóstico → IDS</div><div class="method-body"><div class="method-desc">O próprio output deste relatório vira a primeira leva de IDS</div><div class="vant">✓ Cobertura imediata</div><div class="method-text">Os conteúdos canônicos gerados aqui (perguntas + respostas) são importados direto pra base. Top temas cobertos no dia 1.</div></div></div>
+<div class="method-card"><div class="method-head">🔄 Conversas reais</div><div class="method-body"><div class="method-desc">Após go-live, monitoramento contínuo dos tickets que a IA não resolveu</div><div class="vant">✓ Aprende com a operação</div><div class="method-text">Toda semana novas perguntas frequentes são incorporadas à IDS. A base evolui com o uso real.</div></div></div>
+<div class="method-card"><div class="method-head">📚 Base existente</div><div class="method-body"><div class="method-desc">FAQs, central de ajuda, manuais internos do cliente</div><div class="vant">✓ Reaproveitamento</div><div class="method-text">Importação e adaptação ao formato N1 da ClaudIA. Versão controlada, audit trail completo.</div></div></div>
+<div class="method-card"><div class="method-head">🛠️ Integrações API</div><div class="method-body"><div class="method-desc">Conectar ClaudIA aos sistemas internos do cliente</div><div class="vant">✓ Destrava Edição + Visualização</div><div class="method-text">APIs de consulta de status, escrita em cadastro, recuperação de senha. Sem integração: só Conteúdo automatiza (11% da base).</div></div></div>
+</div>
+</div><div id="auditoria" class="tab-content">
+<div class="section-header">
+<div class="section-title">Exemplos de Classificação</div>
+<div class="section-subtitle">Um exemplo por classe · PII removida</div>
+<div class="section-rule"></div>
+</div>
+<div class="audit-filter-bar" id="auditFilterBar">
+<span class="filter-label">Filtrar:</span>
+<button class="filter-btn active" onclick="filterAudit('all',this)">Todos</button>
+<button class="filter-btn cont" onclick="filterAudit('classif-conteudo',this)">🟢 Conteúdo</button>
+<button class="filter-btn edicao" onclick="filterAudit('classif-edicao',this)">🟠 Edição</button>
+<button class="filter-btn viz" onclick="filterAudit('classif-visualizacao',this)">🔵 Visualização</button>
+<button class="filter-btn n3" onclick="filterAudit('classif-n3',this)">🟣 N3</button>
+<span class="audit-count" id="auditCount"></span>
+</div>
+<div class="audit-grid">
+<div class="ticket-card" data-classif="visualizacao" data-tag="tag1">
+<div class="ticket-head">
+<span class="ticket-tag-label">Consulta disponibilidade produtos</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Consulta sobre disponibilidade de peça para compra</div>
+<div class="msg-bubble agent">Apenas registrou o tema sem fornecer resposta substantiva</div>
+<div class="msg-who">342 tickets · 20.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Perguntas sobre verificação de estoque, disponibilidade de produtos, cores, tamanhos e localização de lojas físicas.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag5">
+<div class="ticket-head">
+<span class="ticket-tag-label">Consulta de vestidos</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Preciso de um vestido para mãe de formando - quais opções vocês têm disponíveis?</div>
+<div class="msg-bubble agent">O agente apenas registrou o tema como consultoria e encerrou o ticket sem fornecer resposta</div>
+<div class="msg-who">136 tickets · 8.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Perguntas sobre disponibilidade, características, preços e especificações de vestidos no estoque da loja.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag6">
+<div class="ticket-head">
+<span class="ticket-tag-label">Cupons e Descontos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Tem cupom de desconto para primeira compra?</div>
+<div class="msg-bubble agent">O agente não forneceu uma resposta substantiva - apenas informações de encerramento do ticket</div>
+<div class="msg-who">61 tickets · 3.7% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre obtenção, funcionamento, regras de uso e problemas com cupons de desconto e promoções.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag9">
+<div class="ticket-head">
+<span class="ticket-tag-label">Integração Instagram Site</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como disponibilizar vídeos e fotos do Instagram no site</div>
+<div class="msg-bubble agent">O agente apenas registrou o tema e encerrou o atendimento sem fornecer resposta</div>
+<div class="msg-who">22 tickets · 1.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre como integrar e disponibilizar conteúdos do Instagram no site e valores dos serviços relacionados.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag11">
+<div class="ticket-head">
+<span class="ticket-tag-label">Vendas atacado varejo</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é o valor do varejo?</div>
+<div class="msg-bubble agent">O agente direcionou para o grupo de Consultoria, mas não forneceu uma resposta direta</div>
+<div class="msg-who">16 tickets · 1.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre como funcionam as vendas no atacado e varejo, incluindo condições, requisitos e procedimentos para compra.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag13">
+<div class="ticket-head">
+<span class="ticket-tag-label">Parcerias e Oportunidades</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Informações sobre parcerias/fornecedores relacionadas à Ave rara</div>
+<div class="msg-bubble agent">O agente apenas registrou o tema e encerrou por inatividade, sem fornecer resposta</div>
+<div class="msg-who">15 tickets · 0.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre programas de parceria, colaborações com influenciadores, oportunidades de trabalho e prestação de serviços para a marca.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag14">
+<div class="ticket-head">
+<span class="ticket-tag-label">Produtos Personalizados</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Vocês fazem um vestido específico (que o usuário está referenciando) em versão longa sob medida?</div>
+<div class="msg-bubble agent">O agente apenas registrou o ticket sem fornecer uma resposta ao usuário</div>
+<div class="msg-who">14 tickets · 0.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Perguntas sobre serviços de personalização, produtos sob medida, ajustes e encomendas especiais.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag15">
+<div class="ticket-head">
+<span class="ticket-tag-label">Preços e valores</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é o valor/preço deste produto/serviço específico (mid)?</div>
+<div class="msg-bubble agent">O agente apenas encaminhou para o grupo de Consultoria e encerrou o ticket sem fornecer resposta</div>
+<div class="msg-who">14 tickets · 0.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Perguntas sobre consulta de preços de produtos/serviços e divergências de valores entre diferentes canais ou momentos.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag17">
+<div class="ticket-head">
+<span class="ticket-tag-label">Busca de produtos</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">O vestido mostrado no link está diferente do que estava sendo exibido antes</div>
+<div class="msg-bubble agent">O agente não forneceu resposta - ticket foi encerrado pelo operador</div>
+<div class="msg-who">8 tickets · 0.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Solicitações para encontrar, identificar ou obter informações sobre produtos específicos no catálogo da empresa.</div>
+</div>
+</div>
+</div>
+</div>
+</main><script id="data" type="application/json">{"macros": [{"id": "tag0", "name": "Rastreamento e Entrega", "description": "Consultas sobre link de rastreamento, status de envio, prazo de entrega e atrasos via Correios.", "total": 380, "pct": 23.2, "class": "Visualização"}, {"id": "tag1", "name": "Consulta disponibilidade produtos", "description": "Perguntas sobre verificação de estoque, disponibilidade de produtos, cores, tamanhos e localização de lojas físicas.", "total": 342, "pct": 20.9, "class": "Visualização"}, {"id": "tag2", "name": "Status e Andamento do Pedido", "description": "Perguntas sobre o andamento geral de pedidos, confirmação de compra e status de processamento.", "total": 187, "pct": 11.4, "class": "Visualização"}, {"id": "tag3", "name": "Devolução de Produto", "description": "Solicitações para iniciar, acompanhar ou consultar informações sobre devoluções de produtos.", "total": 155, "pct": 9.5, "class": "Edição"}, {"id": "tag4", "name": "Troca de Produto", "description": "Pedidos de troca por tamanho inadequado, defeito ou outro motivo, incluindo processo e requisitos.", "total": 142, "pct": 8.7, "class": "Edição"}, {"id": "tag5", "name": "Consulta de vestidos", "description": "Perguntas sobre disponibilidade, características, preços e especificações de vestidos no estoque da loja.", "total": 136, "pct": 8.3, "class": "Visualização"}, {"id": "tag6", "name": "Cupons e Descontos", "description": "Perguntas sobre obtenção, funcionamento, regras de uso e problemas com cupons de desconto e promoções.", "total": 61, "pct": 3.7, "class": "Conteúdo"}, {"id": "tag7", "name": "Reembolso e Estorno", "description": "Consultas sobre prazo e status de reembolso ou estorno após cancelamento ou devolução.", "total": 53, "pct": 3.2, "class": "Edição"}, {"id": "tag8", "name": "Outros (long tail)", "description": "TAGs com volume baixo individual: Informações sobre tecidos, Separação de pedidos, Informações sobre bazares, Detalhes do produto, Produto azul disponibilidade, Status e Motivos, Continuidade do Atendimento, Erros e Anúncios Sistema.... Mistura FAQ-resolvíveis com casos pontuais.", "total": 49, "pct": 3.3, "class": "Conteúdo"}, {"id": "tag9", "name": "Integração Instagram Site", "description": "Perguntas sobre como integrar e disponibilizar conteúdos do Instagram no site e valores dos serviços relacionados.", "total": 22, "pct": 1.3, "class": "Conteúdo"}, {"id": "tag10", "name": "Nota Fiscal", "description": "Solicitações de emissão, segunda via ou envio de nota fiscal do pedido.", "total": 18, "pct": 1.1, "class": "Visualização"}, {"id": "tag11", "name": "Vendas atacado varejo", "description": "Perguntas sobre como funcionam as vendas no atacado e varejo, incluindo condições, requisitos e procedimentos para compra.", "total": 16, "pct": 1.0, "class": "Conteúdo"}, {"id": "tag12", "name": "Cancelamento de Pedido", "description": "Pedidos de cancelamento de compra e dúvidas sobre o processo de cancelamento.", "total": 15, "pct": 0.9, "class": "Edição"}, {"id": "tag13", "name": "Parcerias e Oportunidades", "description": "Perguntas sobre programas de parceria, colaborações com influenciadores, oportunidades de trabalho e prestação de serviços para a marca.", "total": 15, "pct": 0.9, "class": "Conteúdo"}, {"id": "tag14", "name": "Produtos Personalizados", "description": "Perguntas sobre serviços de personalização, produtos sob medida, ajustes e encomendas especiais.", "total": 14, "pct": 0.9, "class": "Conteúdo"}, {"id": "tag15", "name": "Preços e valores", "description": "Perguntas sobre consulta de preços de produtos/serviços e divergências de valores entre diferentes canais ou momentos.", "total": 14, "pct": 0.9, "class": "Visualização"}, {"id": "tag16", "name": "Solicitação de informações", "description": "Perguntas gerais dos clientes buscando informações sobre produtos, serviços ou processos da empresa.", "total": 10, "pct": 0.6, "class": "Conteúdo"}, {"id": "tag17", "name": "Busca de produtos", "description": "Solicitações para encontrar, identificar ou obter informações sobre produtos específicos no catálogo da empresa.", "total": 8, "pct": 0.5, "class": "Visualização"}], "total": 1637, "tetos": {"Conservador": 60.1, "Realista": 73.4, "Otimista": 84.5}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const TETOS = DATA.retencao;
+const TETO_POND = DATA.tetos;
+let currentScenario = 'Realista';
+let op = { ttr:4, trt:24, csat:75, vol:8300 };
+let roiPeriod = 'mes';
+let timeUnit = 'h';
+const TIME_FACTORS = {h:1, min:60, s:3600};
+const TIME_LABELS = {h:'h', min:'min', s:'s'};
+
+function setTimeUnit(unit, btn) {
+  const factor = TIME_FACTORS[unit] / TIME_FACTORS[timeUnit];
+  timeUnit = unit;
+  // Convert current ttr and trt values to new unit
+  op.ttr = Math.round(op.ttr * factor);
+  op.trt = Math.round(op.trt * factor);
+  document.querySelectorAll('#unit-h,#unit-min,#unit-s').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Update op-control labels
+  const labels = document.querySelectorAll('.op-control label');
+  if(labels[1]) labels[1].textContent = `1ª resposta (${TIME_LABELS[unit]})`;
+  if(labels[2]) labels[2].textContent = `Resolução (${TIME_LABELS[unit]})`;
+  renderImpact();
+}
+
+const CSTATE = {};
+DATA.macros.forEach(m => {
+  CSTATE[m.id] = {
+    cls: m.class,
+    include: m.class !== 'Escalonado N3',
+    ret: m.class === 'Conteúdo' ? 100 : (m.class === 'Edição' ? 65 : (m.class === 'Visualização' ? 75 : 0))
+  };
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'impacto') renderImpact();
+}
+
+function computeCustomTeto() {
+  let s = 0;
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    if (st.include) s += m.total * st.ret / 100;
+  });
+  return s / DATA.total * 100;
+}
+
+function updateDistribution() {
+  const dist = {'Conteúdo':0, 'Edição':0, 'Visualização':0, 'Escalonado N3':0};
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    dist[st.cls] = (dist[st.cls] || 0) + m.total;
+  });
+  const total = DATA.total;
+  const conPct = dist['Conteúdo'] / total * 100;
+  const conN = dist['Conteúdo'];
+  const edN = dist['Edição'];
+  const edPct = edN / total * 100;
+  const vizN = dist['Visualização'];
+  const vizPct = vizN / total * 100;
+  const n3N = dist['Escalonado N3'];
+  const n3Pct = n3N / total * 100;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('card-cont-pct', Math.round(conPct) + '%');
+  set('card-cont-n', conN.toLocaleString('pt-BR'));
+  set('card-ed-pct', Math.round(edPct) + '%');
+  set('card-ed-n', edN.toLocaleString('pt-BR'));
+  set('card-viz-pct', Math.round(vizPct) + '%');
+  set('card-viz-n', vizN.toLocaleString('pt-BR'));
+  set('card-n3-pct', n3Pct.toFixed(1) + '%');
+  set('card-n3-n', n3N.toLocaleString('pt-BR'));
+  // Update teto pills for Ed and Viz cards based on current scenario
+  const scen = (currentScenario === 'Customizado') ? 'Realista' : currentScenario;
+  const retencao = DATA.retencao[scen] || DATA.retencao['Realista'];
+  const edTetoEl = document.getElementById('card-ed-teto');
+  if (edTetoEl) edTetoEl.textContent = 'teto ' + Math.round(retencao['Edição'] * 100) + '%';
+  const vizTetoEl = document.getElementById('card-viz-teto');
+  if (vizTetoEl) vizTetoEl.textContent = 'teto ' + Math.round(retencao['Visualização'] * 100) + '%';
+  ['card-cont-pct','card-ed-pct','card-viz-pct','card-n3-pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transition = 'transform 0.18s';
+      el.style.transform = 'scale(1.06)';
+      setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+    }
+  });
+}
+
+function setHeroScenario(name) {
+  document.querySelectorAll('.sc-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sel-'+name).classList.add('active');
+  currentScenario = name;
+  let teto = (name === 'Customizado') ? computeCustomTeto() : TETO_POND[name];
+  document.getElementById('hero-teto').textContent = Math.round(teto) + '%';
+  document.getElementById('hero-teto-sub').textContent = 'Cenário ' + name;
+  const liveEl = document.getElementById('live-teto');
+  if (liveEl) liveEl.textContent = Math.round(teto) + '%';
+  const liveDelta = document.getElementById('live-delta');
+  if (liveDelta) {
+    const realTeto = TETO_POND['Realista'];
+    const d = teto - realTeto;
+    const sign = d >= 0 ? '+' : '';
+    liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+  }
+  updateDistribution();
+  renderImpact();
+  renderROI();
+}
+
+function setCompMode(mode, btn) {
+  document.querySelectorAll('#composicao .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const show = (mode === 'custom');
+  document.querySelectorAll('.bar-customize').forEach(el => el.style.display = show ? 'flex' : 'none');
+  document.getElementById('comp-live-banner').style.display = show ? 'block' : 'none';
+  if (show) setHeroScenario('Customizado');
+}
+
+document.querySelectorAll('.bar-row').forEach(row => {
+  const id = row.dataset.id;
+  const incEl = row.querySelector('input[data-action="include"]');
+  const clsEl = row.querySelector('select[data-action="cls"]');
+  const retEl = row.querySelector('input[data-action="ret"]');
+  const pctEl = row.querySelector('.ret-pct');
+  if (!incEl) return;
+  if (CSTATE[id].cls === 'Escalonado N3') incEl.checked = false;
+  pctEl.textContent = retEl.value + '%';
+  function onChange() {
+    CSTATE[id].include = incEl.checked;
+    CSTATE[id].cls = clsEl.value;
+    CSTATE[id].ret = parseInt(retEl.value);
+    row.classList.toggle('excluded', !incEl.checked);
+    pctEl.textContent = retEl.value + '%';
+    if (currentScenario === 'Customizado') {
+      const teto = computeCustomTeto();
+      const heroEl = document.getElementById('hero-teto');
+      const liveEl = document.getElementById('live-teto');
+      const liveDelta = document.getElementById('live-delta');
+      if (heroEl) {
+        heroEl.textContent = Math.round(teto) + '%';
+        heroEl.style.transition = 'transform 0.18s';
+        heroEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { heroEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveEl) {
+        liveEl.textContent = Math.round(teto) + '%';
+        liveEl.style.transition = 'transform 0.18s';
+        liveEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { liveEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveDelta) {
+        const realTeto = TETO_POND['Realista'];
+        const d = teto - realTeto;
+        const sign = d >= 0 ? '+' : '';
+        liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+      }
+      updateDistribution();
+      renderImpact();
+      renderROI();
+    }
+  }
+  incEl.addEventListener('change', onChange);
+  clsEl.addEventListener('change', () => {
+    const def = clsEl.value === 'Conteúdo' ? 100 : (clsEl.value === 'Edição' ? 65 : (clsEl.value === 'Visualização' ? 75 : 0));
+    retEl.value = def;
+    onChange();
+  });
+  retEl.addEventListener('input', onChange);
+});
+
+function fmt(n) { return n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+function fmtBR(n) { return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+
+function changeOp(key, d) {
+  const f = TIME_FACTORS[timeUnit] || 1;
+  const limits = { ttr:[1,48*f], trt:[2,168*f], csat:[10,100], vol:[200,100000] };
+  op[key] = Math.max(limits[key][0], Math.min(limits[key][1], op[key]+d));
+  renderImpact();
+}
+
+function getCurrentTeto() {
+  return (currentScenario === 'Customizado') ? computeCustomTeto() : TETO_POND[currentScenario];
+}
+
+function renderImpact() {
+  const teto = getCurrentTeto() / 100;
+  const iaVol = Math.round(op.vol * teto);
+  const human = op.vol - iaVol;
+  const f = TIME_FACTORS[timeUnit] || 1;
+  const ttrH = op.ttr / f;  // ttr in hours for calculations
+  const trtH = op.trt / f;  // trt in hours for calculations
+  const trtIA = Math.max(1, Math.round(trtH * 0.35));
+  const csatIA = Math.min(98, Math.round(op.csat * 1.18));
+  const pctFree = Math.round((iaVol / op.vol) * 100);
+  document.getElementById('op-ttr').textContent = op.ttr;
+  document.getElementById('op-trt').textContent = op.trt;
+  document.getElementById('op-csat').textContent = op.csat;
+  document.getElementById('op-vol').textContent = fmt(op.vol);
+  const mg = document.getElementById('metricsGrid');
+  if (mg) mg.innerHTML = `
+    <div class="impact-card highlight">
+      <div class="impact-label">⚡ Tempo de 1ª resposta</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.ttr}${TIME_LABELS[timeUnit]}</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">&lt;5min</div><div class="impact-sub">Com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ ${Math.round(ttrH*60/5)}× mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">🕐 Tempo de resolução</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.trt}${TIME_LABELS[timeUnit]}</div><div class="impact-sub">Hoje (média)</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${trtIA}h</div><div class="impact-sub">Tickets automatizados</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ 65% mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">😊 CSAT estimado</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.csat}%</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${csatIA}%</div><div class="impact-sub">Projeção com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↑ +${csatIA - op.csat}pp de satisfação</span></div>
+    </div>
+    <div class="impact-card highlight">
+      <div class="impact-label">🤖 Tickets resolvidos pela ClaudIA</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">0</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${fmt(iaVol)}</div><div class="impact-sub">Por mês</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">${pctFree}% do volume total</span></div>
+    </div>`;
+  const sg = document.getElementById('scaleGrid');
+  if (sg) sg.innerHTML = `
+    <div class="scale-card"><div class="scale-val">+50%</div><div class="scale-label">${fmt(Math.round(op.vol*1.5))} tickets/mês<br>sem novo headcount</div></div>
+    <div class="scale-card featured"><div class="scale-val">2×</div><div class="scale-label">${fmt(op.vol*2)} tickets/mês<br>mesma equipe</div></div>
+    <div class="scale-card"><div class="scale-val">3×</div><div class="scale-label">${fmt(op.vol*3)} tickets/mês<br>com pequeno reforço</div></div>`;
+  const tg = document.getElementById('timeGrid');
+  if (tg) tg.innerHTML = `
+    <div class="time-card"><div class="time-icon">⏱️</div><div class="time-title">${fmt(Math.round(pctFree * op.vol * 0.05))}h liberadas/mês</div><div class="time-desc">Horas que o time para de gastar em tickets repetitivos e usa em casos complexos.</div></div>
+    <div class="time-card"><div class="time-icon">🎯</div><div class="time-title">Foco no que importa</div><div class="time-desc">Os ${fmt(human)} tickets humanos/mês recebem atenção total — casos complexos e exceções.</div></div>
+    <div class="time-card"><div class="time-icon">📈</div><div class="time-title">Escala sem contratação</div><div class="time-desc">Crescimento absorvido pela ClaudIA — equipe atual suporta múltiplos do volume sem novo headcount.</div></div>`;
+}
+
+function setImpactMode(mode, btn) {
+  document.querySelectorAll('#impacto .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('impact-qual').style.display = (mode === 'qual') ? '' : 'none';
+  document.getElementById('impact-roi').style.display = (mode === 'roi') ? '' : 'none';
+  if (mode === 'roi') renderROI();
+}
+
+function priceForVolume(v) {
+  for (const [cap, p] of DATA.pricing_tiers) { if (v <= cap) return p; }
+  return DATA.pricing_tiers[DATA.pricing_tiers.length-1][1];
+}
+
+let priceManuallySet = false;
+function renderROI() {
+  const teto = getCurrentTeto();
+  const vol = parseInt(document.getElementById('roi-vol').value) || 0;
+  const setup = parseFloat(document.getElementById('roi-setup').value) || 0;
+  const priceEl = document.getElementById('roi-price');
+  if (!priceManuallySet) priceEl.value = priceForVolume(vol).toFixed(2);
+  const price = parseFloat(priceEl.value) || 0;
+  const resolvidos = vol * teto / 100;
+  const residual = vol - resolvidos;
+  const custoVar = resolvidos * price;
+  const mult = roiPeriod === 'ano' ? 12 : 1;
+  document.getElementById('roi-teto').value = Math.round(teto) + '% (' + currentScenario + ')';
+  document.getElementById('roi-resolvidos').textContent = fmt(resolvidos*mult);
+  document.getElementById('roi-custo').textContent = fmtBR(custoVar*mult);
+  const cpt = resolvidos > 0 ? (custoVar + setup/12) / resolvidos : 0;
+  document.getElementById('roi-cpt').textContent = fmtBR(cpt);
+  document.getElementById('roi-residual').textContent = fmt(residual*mult);
+}
+
+function setRoiPeriod(p, btn) {
+  document.querySelectorAll('.roi-period button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  roiPeriod = p;
+  renderROI();
+}
+
+document.getElementById('roi-vol').addEventListener('input', () => { priceManuallySet = false; renderROI(); });
+document.getElementById('roi-price').addEventListener('input', () => { priceManuallySet = true; renderROI(); });
+document.getElementById('roi-setup').addEventListener('input', renderROI);
+
+function filterAudit(filter, btn) {
+  document.querySelectorAll('#auditFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.ticket-card');
+  let visible = 0;
+  cards.forEach(card => {
+    let show = false;
+    if (filter === 'all') show = true;
+    else if (filter.startsWith('classif-')) show = card.dataset.classif === filter.replace('classif-','');
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('auditCount').textContent = visible + ' de ' + cards.length + ' exemplos';
+}
+
+renderImpact();
+renderROI();
+filterAudit('all', document.querySelector('#auditFilterBar .filter-btn'));
+</script>
+</body>
+</html>
